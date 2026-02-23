@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Patterns Reference</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-hover: #334155;
+            --text: #e2e8f0;
+            --text-dim: #94a3b8;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --border: #334155;
+            --code-bg: #0d1117;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(30, 41, 59, 0.9);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: color 0.2s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .filter-btn:hover {
+            background: var(--surface-hover);
+            border-color: var(--accent);
+        }
+
+        .filter-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        /* Pattern Grid */
+        .patterns-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .pattern-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .pattern-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(59, 130, 246, 0.1);
+        }
+
+        .pattern-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .pattern-title {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .pattern-stars {
+            color: var(--warning);
+            font-size: 1.2rem;
+        }
+
+        .pattern-category {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--code-bg);
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .pattern-description {
+            color: var(--text-dim);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .pattern-use-cases {
+            margin: 1rem 0;
+        }
+
+        .pattern-use-cases h4 {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            margin-bottom: 0.5rem;
+        }
+
+        .pattern-use-cases ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .pattern-use-cases li {
+            padding: 0.25rem 0;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .pattern-use-cases li::before {
+            content: "→ ";
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .code-example {
+            background: var(--code-bg);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+
+        .code-example pre {
+            margin: 0;
+            font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .code-lang {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .copy-btn {
+            padding: 0.25rem 0.75rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-dim);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: var(--surface-hover);
+            color: var(--accent);
+        }
+
+        /* Syntax highlighting */
+        .keyword { color: #c678dd; }
+        .string { color: #98c379; }
+        .comment { color: #5c6370; font-style: italic; }
+        .function { color: #61afef; }
+        .class-name { color: #e5c07b; }
+        .operator { color: #56b6c2; }
+
+        /* Search */
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-dim);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            color: var(--text-dim);
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .patterns-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">🏗️ Design Patterns</div>
+            <ul class="nav-links">
+                <li><a href="#creational">Creational</a></li>
+                <li><a href="#structural">Structural</a></li>
+                <li><a href="#behavioral">Behavioral</a></li>
+                <li><a href="#concurrency">Concurrency</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Software Design Patterns</h1>
+            <p>A comprehensive reference guide to essential design patterns used in modern software development</p>
+            
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search patterns...">
+            </div>
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-category="all">All Patterns</button>
+                <button class="filter-btn" data-category="creational">Creational</button>
+                <button class="filter-btn" data-category="structural">Structural</button>
+                <button class="filter-btn" data-category="behavioral">Behavioral</button>
+                <button class="filter-btn" data-category="concurrency">Concurrency</button>
+            </div>
+        </section>
+
+        <div class="patterns-grid" id="patternsGrid"></div>
+    </main>
+
+    <footer>
+        <p>Design Patterns Reference · Built with ❤️ · 2026</p>
+    </footer>
+
+    <script>
+        const patterns = [
+            {
+                name: "Singleton",
+                category: "creational",
+                stars: 3,
+                description: "Ensures only one instance of a class exists globally and provides a global point of access to it.",
+                useCases: [
+                    "Database connections",
+                    "Configuration managers",
+                    "Logging services",
+                    "Cache managers"
+                ],
+                code: `class Database {
+  static instance = null;
+  
+  static getInstance() {
+    if (!this.instance) {
+      this.instance = new Database();
+    }
+    return this.instance;
+  }
+  
+  private constructor() {
+    // Initialize database connection
+  }
+}
+
+// Usage
+const db1 = Database.getInstance();
+const db2 = Database.getInstance();
+console.log(db1 === db2); // true`,
+                note: "⚠️ Often considered an anti-pattern due to global state. Prefer Dependency Injection."
+            },
+            {
+                name: "Factory Method",
+                category: "creational",
+                stars: 4,
+                description: "Creates objects without specifying their exact class, allowing subclasses to decide which class to instantiate.",
+                useCases: [
+                    "UI frameworks (iOS vs Android buttons)",
+                    "Payment processors",
+                    "Document generators",
+                    "Plugin systems"
+                ],
+                code: `class PaymentFactory {
+  createPayment(type) {
+    switch(type) {
+      case 'paypal':
+        return new PayPalPayment();
+      case 'stripe':
+        return new StripePayment();
+      case 'crypto':
+        return new CryptoPayment();
+      default:
+        throw new Error('Unknown payment type');
+    }
+  }
+}
+
+// Usage
+const factory = new PaymentFactory();
+const payment = factory.createPayment('stripe');
+payment.process(100);`
+            },
+            {
+                name: "Builder",
+                category: "creational",
+                stars: 4,
+                description: "Constructs complex objects step-by-step, separating construction from representation.",
+                useCases: [
+                    "Query builders (SQL, MongoDB)",
+                    "HTTP request builders",
+                    "Complex configuration objects",
+                    "Document builders"
+                ],
+                code: `class QueryBuilder {
+  constructor() {
+    this.query = {};
+  }
+  
+  select(fields) {
+    this.query.fields = fields;
+    return this;
+  }
+  
+  from(table) {
+    this.query.table = table;
+    return this;
+  }
+  
+  where(condition) {
+    this.query.condition = condition;
+    return this;
+  }
+  
+  limit(n) {
+    this.query.limit = n;
+    return this;
+  }
+  
+  build() {
+    return \`SELECT \${this.query.fields} FROM \${this.query.table} WHERE \${this.query.condition} LIMIT \${this.query.limit}\`;
+  }
+}
+
+// Usage
+const query = new QueryBuilder()
+  .select('*')
+  .from('users')
+  .where('age > 18')
+  .limit(10)
+  .build();`
+            },
+            {
+                name: "Dependency Injection",
+                category: "creational",
+                stars: 5,
+                description: "Objects receive their dependencies from outside rather than creating them internally.",
+                useCases: [
+                    "Modern frameworks (React, Angular, NestJS)",
+                    "Testing (inject mocks)",
+                    "Service composition",
+                    "Plugin architectures"
+                ],
+                code: `// ❌ Bad - hard-coded dependency
+class UserService {
+  constructor() {
+    this.db = new Database();
+    this.logger = new Logger();
+  }
+}
+
+// ✅ Good - injected dependencies
+class UserService {
+  constructor(db, logger) {
+    this.db = db;
+    this.logger = logger;
+  }
+  
+  async getUser(id) {
+    this.logger.log(\`Fetching user \${id}\`);
+    return await this.db.findById(id);
+  }
+}
+
+// Usage
+const db = new Database();
+const logger = new Logger();
+const userService = new UserService(db, logger);`
+            },
+            {
+                name: "Adapter",
+                category: "structural",
+                stars: 4,
+                description: "Converts the interface of a class into another interface that clients expect.",
+                useCases: [
+                    "Wrapping third-party libraries",
+                    "Legacy code integration",
+                    "API versioning",
+                    "Multi-platform support"
+                ],
+                code: `// Old API
+class OldLogger {
+  logMessage(msg, level) {
+    console.log(\`[\${level}] \${msg}\`);
+  }
+}
+
+// New API that modern code expects
+class LoggerAdapter {
+  constructor(oldLogger) {
+    this.oldLogger = oldLogger;
+  }
+  
+  info(msg) {
+    this.oldLogger.logMessage(msg, 'INFO');
+  }
+  
+  error(msg) {
+    this.oldLogger.logMessage(msg, 'ERROR');
+  }
+}
+
+// Usage
+const oldLogger = new OldLogger();
+const logger = new LoggerAdapter(oldLogger);
+logger.info('Server started');
+logger.error('Connection failed');`
+            },
+            {
+                name: "Decorator",
+                category: "structural",
+                stars: 5,
+                description: "Adds new functionality to objects dynamically without changing their structure.",
+                useCases: [
+                    "Python/TypeScript decorators",
+                    "React Higher-Order Components",
+                    "Middleware (Express, Redux)",
+                    "Authorization/logging wrappers"
+                ],
+                code: `// Base component
+function Dashboard(props) {
+  return <div>Welcome {props.user.name}</div>;
+}
+
+// Decorator (Higher-Order Component)
+function withAuth(Component) {
+  return function(props) {
+    if (!props.user) {
+      return <Login />;
+    }
+    return <Component {...props} />;
+  };
+}
+
+// Compose decorators
+function withLogging(Component) {
+  return function(props) {
+    console.log('Rendering', Component.name);
+    return <Component {...props} />;
+  };
+}
+
+// Usage
+const ProtectedDashboard = withAuth(
+  withLogging(Dashboard)
+);`
+            },
+            {
+                name: "Facade",
+                category: "structural",
+                stars: 4,
+                description: "Provides a simplified interface to a complex subsystem.",
+                useCases: [
+                    "Library wrappers",
+                    "API simplification",
+                    "Legacy system integration",
+                    "Complex initialization"
+                ],
+                code: `// Complex subsystems
+class AudioCodec { /* ... */ }
+class VideoCodec { /* ... */ }
+class BitrateController { /* ... */ }
+class FormatConverter { /* ... */ }
+
+// Facade - simple interface
+class VideoConverter {
+  convert(file, format) {
+    console.log('Converting video...');
+    
+    // Facade hides complexity
+    const audio = new AudioCodec();
+    const video = new VideoCodec();
+    const bitrate = new BitrateController();
+    const converter = new FormatConverter();
+    
+    // Complex orchestration hidden
+    audio.extract(file);
+    video.extract(file);
+    bitrate.adjust(video);
+    return converter.convert(format);
+  }
+}
+
+// Usage - simple!
+const converter = new VideoConverter();
+converter.convert('video.mp4', 'webm');`
+            },
+            {
+                name: "Proxy",
+                category: "structural",
+                stars: 4,
+                description: "Controls access to another object, acting as a placeholder or surrogate.",
+                useCases: [
+                    "Lazy loading",
+                    "Access control/authentication",
+                    "Caching",
+                    "Vue.js reactivity system"
+                ],
+                code: `class ImageLoader {
+  loadImage(url) {
+    console.log(\`Loading image from \${url}\`);
+    // Expensive operation
+    return fetch(url).then(r => r.blob());
+  }
+}
+
+// Proxy adds caching
+class ImageLoaderProxy {
+  constructor() {
+    this.loader = new ImageLoader();
+    this.cache = new Map();
+  }
+  
+  loadImage(url) {
+    if (this.cache.has(url)) {
+      console.log('Returning cached image');
+      return Promise.resolve(this.cache.get(url));
+    }
+    
+    return this.loader.loadImage(url)
+      .then(image => {
+        this.cache.set(url, image);
+        return image;
+      });
+  }
+}
+
+// Usage
+const loader = new ImageLoaderProxy();
+loader.loadImage('/avatar.jpg'); // loads
+loader.loadImage('/avatar.jpg'); // cached!`
+            },
+            {
+                name: "Observer (Pub/Sub)",
+                category: "behavioral",
+                stars: 5,
+                description: "Defines a one-to-many dependency where state changes in one object notify all dependents.",
+                useCases: [
+                    "Event systems (DOM, Node EventEmitter)",
+                    "State management (Redux, MobX)",
+                    "Real-time updates",
+                    "UI component updates"
+                ],
+                code: `class EventBus {
+  constructor() {
+    this.listeners = {};
+  }
+  
+  on(event, callback) {
+    if (!this.listeners[event]) {
+      this.listeners[event] = [];
+    }
+    this.listeners[event].push(callback);
+    
+    // Return unsubscribe function
+    return () => this.off(event, callback);
+  }
+  
+  off(event, callback) {
+    if (!this.listeners[event]) return;
+    this.listeners[event] = this.listeners[event]
+      .filter(cb => cb !== callback);
+  }
+  
+  emit(event, data) {
+    if (!this.listeners[event]) return;
+    this.listeners[event].forEach(cb => cb(data));
+  }
+}
+
+// Usage
+const bus = new EventBus();
+const unsubscribe = bus.on('userLoggedIn', (user) => {
+  console.log('Welcome', user.name);
+});
+
+bus.emit('userLoggedIn', { name: 'Jason' });
+unsubscribe(); // cleanup`
+            },
+            {
+                name: "Strategy",
+                category: "behavioral",
+                stars: 4,
+                description: "Defines a family of algorithms and makes them interchangeable at runtime.",
+                useCases: [
+                    "Sorting algorithms",
+                    "Payment methods",
+                    "Authentication strategies",
+                    "Compression formats"
+                ],
+                code: `// Strategy interface
+class PaymentStrategy {
+  pay(amount) {
+    throw new Error('Must implement pay()');
+  }
+}
+
+// Concrete strategies
+class PayPalStrategy extends PaymentStrategy {
+  pay(amount) {
+    console.log(\`Paid $\${amount} with PayPal\`);
+  }
+}
+
+class CryptoStrategy extends PaymentStrategy {
+  pay(amount) {
+    console.log(\`Paid $\${amount} with Bitcoin\`);
+  }
+}
+
+// Context
+class Checkout {
+  constructor(paymentStrategy) {
+    this.paymentStrategy = paymentStrategy;
+  }
+  
+  setPaymentStrategy(strategy) {
+    this.paymentStrategy = strategy;
+  }
+  
+  processPayment(amount) {
+    this.paymentStrategy.pay(amount);
+  }
+}
+
+// Usage
+const checkout = new Checkout(new PayPalStrategy());
+checkout.processPayment(100);
+
+checkout.setPaymentStrategy(new CryptoStrategy());
+checkout.processPayment(50);`
+            },
+            {
+                name: "Command",
+                category: "behavioral",
+                stars: 4,
+                description: "Encapsulates a request as an object, allowing parameterization and queuing of requests.",
+                useCases: [
+                    "Undo/redo functionality",
+                    "Task queues",
+                    "Job schedulers",
+                    "Redux actions"
+                ],
+                code: `// Command interface
+class Command {
+  execute() {}
+  undo() {}
+}
+
+// Concrete commands
+class CopyCommand extends Command {
+  constructor(editor) {
+    super();
+    this.editor = editor;
+  }
+  
+  execute() {
+    this.backup = this.editor.getSelection();
+    this.editor.clipboard = this.backup;
+  }
+  
+  undo() {
+    // No undo for copy
+  }
+}
+
+class PasteCommand extends Command {
+  constructor(editor) {
+    super();
+    this.editor = editor;
+  }
+  
+  execute() {
+    this.backup = this.editor.text;
+    this.editor.text += this.editor.clipboard;
+  }
+  
+  undo() {
+    this.editor.text = this.backup;
+  }
+}
+
+// Invoker
+class CommandManager {
+  constructor() {
+    this.history = [];
+  }
+  
+  execute(command) {
+    command.execute();
+    this.history.push(command);
+  }
+  
+  undo() {
+    const command = this.history.pop();
+    if (command) command.undo();
+  }
+}`
+            },
+            {
+                name: "Iterator",
+                category: "behavioral",
+                stars: 5,
+                description: "Provides sequential access to elements without exposing underlying representation.",
+                useCases: [
+                    "Collection traversal",
+                    "Database result sets",
+                    "File reading",
+                    "Built into most languages"
+                ],
+                code: `class Range {
+  constructor(start, end, step = 1) {
+    this.start = start;
+    this.end = end;
+    this.step = step;
+  }
+  
+  // Make it iterable
+  *[Symbol.iterator]() {
+    for (let i = this.start; i <= this.end; i += this.step) {
+      yield i;
+    }
+  }
+}
+
+// Usage with for...of
+for (let num of new Range(1, 10, 2)) {
+  console.log(num); // 1, 3, 5, 7, 9
+}
+
+// Works with spread operator
+const numbers = [...new Range(1, 5)];
+console.log(numbers); // [1, 2, 3, 4, 5]
+
+// Custom tree iterator
+class TreeNode {
+  *preorder() {
+    yield this.value;
+    for (let child of this.children) {
+      yield* child.preorder();
+    }
+  }
+}`
+            },
+            {
+                name: "State",
+                category: "behavioral",
+                stars: 3,
+                description: "Allows an object to alter its behavior when its internal state changes.",
+                useCases: [
+                    "UI state machines (loading, error, success)",
+                    "Game character states",
+                    "Order status workflows",
+                    "Connection states"
+                ],
+                code: `// State interface
+class ConnectionState {
+  connect(connection) {}
+  disconnect(connection) {}
+}
+
+// Concrete states
+class ConnectedState extends ConnectionState {
+  connect(connection) {
+    console.log('Already connected');
+  }
+  
+  disconnect(connection) {
+    console.log('Disconnecting...');
+    connection.setState(new DisconnectedState());
+  }
+}
+
+class DisconnectedState extends ConnectionState {
+  connect(connection) {
+    console.log('Connecting...');
+    connection.setState(new ConnectedState());
+  }
+  
+  disconnect(connection) {
+    console.log('Already disconnected');
+  }
+}
+
+// Context
+class Connection {
+  constructor() {
+    this.state = new DisconnectedState();
+  }
+  
+  setState(state) {
+    this.state = state;
+  }
+  
+  connect() { this.state.connect(this); }
+  disconnect() { this.state.disconnect(this); }
+}`
+            },
+            {
+                name: "Template Method",
+                category: "behavioral",
+                stars: 3,
+                description: "Defines the skeleton of an algorithm, letting subclasses override specific steps.",
+                useCases: [
+                    "React component lifecycle",
+                    "Test frameworks (beforeEach, afterEach)",
+                    "Build pipelines",
+                    "Data processing workflows"
+                ],
+                code: `abstract class DataProcessor {
+  // Template method
+  process() {
+    this.readData();
+    this.validateData();
+    this.processData();
+    this.saveData();
+  }
+  
+  readData() {
+    console.log('Reading data...');
+  }
+  
+  validateData() {
+    console.log('Validating data...');
+  }
+  
+  // Abstract - must implement
+  abstract processData();
+  
+  saveData() {
+    console.log('Saving data...');
+  }
+}
+
+class CSVProcessor extends DataProcessor {
+  processData() {
+    console.log('Processing CSV data');
+  }
+}
+
+class JSONProcessor extends DataProcessor {
+  processData() {
+    console.log('Processing JSON data');
+  }
+}
+
+// Usage
+const csvProcessor = new CSVProcessor();
+csvProcessor.process();`
+            },
+            {
+                name: "Promise/Future",
+                category: "concurrency",
+                stars: 5,
+                description: "Represents a value that will be available in the future.",
+                useCases: [
+                    "Async operations (everywhere in JS)",
+                    "HTTP requests",
+                    "File I/O",
+                    "Database queries"
+                ],
+                code: `// Creating promises
+function fetchUser(id) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (id > 0) {
+        resolve({ id, name: 'Jason' });
+      } else {
+        reject(new Error('Invalid ID'));
+      }
+    }, 1000);
+  });
+}
+
+// Using promises
+fetchUser(1)
+  .then(user => {
+    console.log('User:', user);
+    return fetchUserPosts(user.id);
+  })
+  .then(posts => {
+    console.log('Posts:', posts);
+  })
+  .catch(error => {
+    console.error('Error:', error);
+  })
+  .finally(() => {
+    console.log('Cleanup');
+  });
+
+// Async/await syntax
+async function getUserData(id) {
+  try {
+    const user = await fetchUser(id);
+    const posts = await fetchUserPosts(user.id);
+    return { user, posts };
+  } catch (error) {
+    console.error(error);
+  }
+}`
+            },
+            {
+                name: "Object Pool",
+                category: "concurrency",
+                stars: 3,
+                description: "Reuses expensive-to-create objects instead of constantly creating and destroying them.",
+                useCases: [
+                    "Database connection pools",
+                    "Thread pools",
+                    "WebGL object recycling",
+                    "Worker thread pools"
+                ],
+                code: `class ConnectionPool {
+  constructor(maxSize = 10) {
+    this.maxSize = maxSize;
+    this.available = [];
+    this.inUse = new Set();
+    
+    // Pre-create connections
+    for (let i = 0; i < maxSize; i++) {
+      this.available.push(this.createConnection());
+    }
+  }
+  
+  createConnection() {
+    return {
+      id: Math.random(),
+      query: (sql) => {
+        console.log(\`Executing: \${sql}\`);
+      }
+    };
+  }
+  
+  acquire() {
+    if (this.available.length === 0) {
+      throw new Error('Pool exhausted');
+    }
+    
+    const conn = this.available.pop();
+    this.inUse.add(conn);
+    return conn;
+  }
+  
+  release(conn) {
+    this.inUse.delete(conn);
+    this.available.push(conn);
+  }
+}
+
+// Usage
+const pool = new ConnectionPool(5);
+
+const conn = pool.acquire();
+conn.query('SELECT * FROM users');
+pool.release(conn); // Return to pool`
+            },
+            {
+                name: "Middleware",
+                category: "behavioral",
+                stars: 5,
+                description: "Chain of handlers that process requests sequentially.",
+                useCases: [
+                    "Express.js request handling",
+                    "Redux middleware",
+                    "Authentication/logging",
+                    "Request/response pipelines"
+                ],
+                code: `class MiddlewareChain {
+  constructor() {
+    this.middlewares = [];
+  }
+  
+  use(fn) {
+    this.middlewares.push(fn);
+    return this;
+  }
+  
+  async execute(context) {
+    let index = 0;
+    
+    const next = async () => {
+      if (index >= this.middlewares.length) return;
+      
+      const middleware = this.middlewares[index++];
+      await middleware(context, next);
+    };
+    
+    await next();
+  }
+}
+
+// Usage (Express-style)
+const app = new MiddlewareChain();
+
+app.use(async (ctx, next) => {
+  console.log('Logger:', ctx.url);
+  await next();
+});
+
+app.use(async (ctx, next) => {
+  if (!ctx.user) {
+    throw new Error('Unauthorized');
+  }
+  await next();
+});
+
+app.use(async (ctx, next) => {
+  ctx.response = 'Hello World';
+});
+
+await app.execute({ url: '/api', user: {} });`
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        function renderPatterns(filteredPatterns) {
+            const grid = document.getElementById('patternsGrid');
+            grid.innerHTML = '';
+
+            filteredPatterns.forEach(pattern => {
+                const card = document.createElement('div');
+                card.className = 'pattern-card';
+                card.dataset.category = pattern.category;
+
+                const stars = '⭐'.repeat(pattern.stars);
+
+                card.innerHTML = `
+                    <div class="pattern-header">
+                        <div>
+                            <h3 class="pattern-title">${pattern.name}</h3>
+                            <span class="pattern-category">${pattern.category}</span>
+                        </div>
+                        <div class="pattern-stars">${stars}</div>
+                    </div>
+                    
+                    <p class="pattern-description">${pattern.description}</p>
+                    
+                    <div class="pattern-use-cases">
+                        <h4>Common Use Cases:</h4>
+                        <ul>
+                            ${pattern.useCases.map(useCase => `<li>${useCase}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span class="code-lang">JavaScript</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        </div>
+                        <pre><code>${escapeHtml(pattern.code)}</code></pre>
+                    </div>
+                    
+                    ${pattern.note ? `<p style="margin-top: 1rem; color: var(--warning); font-size: 0.9rem;">${pattern.note}</p>` : ''}
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function filterPatterns(category) {
+            currentFilter = category;
+            const filtered = category === 'all' 
+                ? patterns 
+                : patterns.filter(p => p.category === category);
+            renderPatterns(filtered);
+        }
+
+        function searchPatterns(query) {
+            const filtered = patterns.filter(p => {
+                const matchesCategory = currentFilter === 'all' || p.category === currentFilter;
+                const matchesSearch = query === '' || 
+                    p.name.toLowerCase().includes(query) ||
+                    p.description.toLowerCase().includes(query) ||
+                    p.useCases.some(uc => uc.toLowerCase().includes(query));
+                return matchesCategory && matchesSearch;
+            });
+            renderPatterns(filtered);
+        }
+
+        function copyCode(btn) {
+            const code = btn.closest('.code-example').querySelector('code').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                const originalText = btn.textContent;
+                btn.textContent = 'Copied!';
+                btn.style.color = 'var(--success)';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.color = '';
+                }, 2000);
+            });
+        }
+
+        // Event listeners
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                filterPatterns(btn.dataset.category);
+            });
+        });
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            searchPatterns(e.target.value.toLowerCase());
+        });
+
+        // Make copyCode globally available
+        window.copyCode = copyCode;
+
+        // Initial render
+        renderPatterns(patterns);
+    </script>
+</body>
+</html>
